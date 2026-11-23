@@ -20,7 +20,7 @@ return {
         tabline = false,
       },
       win = {
-        width = 120,
+        width = 100,
       },
       on_open = function(win)
         local indicator = Snacks.win({
@@ -30,7 +30,7 @@ return {
           wo = { winhighlight = "NormalFloat:SnacksZenIcon" },
         })
         indicator:open_buf()
-        local text = "▍ ZEN  󰊠  "
+        local text = "▍ ZEN  "
         vim.api.nvim_buf_set_lines(indicator.buf, 0, -1, false, { text })
         indicator.opts.width = vim.api.nvim_strwidth(text)
         indicator:show()
