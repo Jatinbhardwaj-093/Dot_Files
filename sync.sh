@@ -71,6 +71,14 @@ if [ -f "$GHOSTTY_CONF" ]; then
     log "Synced .ghostty_config"
 fi
 
+# 6b. Rex Config
+REX_CONF="$HOME/.config/rex/init.lua"
+if [ -f "$REX_CONF" ]; then
+    mkdir -p "$REPO_DIR/.config/rex"
+    cp "$REX_CONF" "$REPO_DIR/.config/rex/init.lua"
+    log "Synced .config/rex/init.lua"
+fi
+
 # 7. Aerospace config (file)
 if [ -f "$HOME/.aerospace.toml" ]; then
     cp "$HOME/.aerospace.toml" "$REPO_DIR/.aerospace.toml"
