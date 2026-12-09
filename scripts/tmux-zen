@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+
+# Toggle Zen mode (centered 60% pane) in current tmux window without restarting the running app.
+WIN_ID=$(tmux display-message -p '#{window_id}')
+PANE_ID=$(tmux display-message -p '#{pane_id}')
+
+SPACERS=$(tmux list-panes -t "$WIN_ID" -F '#{pane_id} #{@zen_spacer}' | awk '$2 == "1" {print $1}')
+
+if [ -n "$SPACERS" ]; then
+  # Exit Zen mode: remove spacer panes and restore border styles
+  for sp in $SPACERS; do
+    tmux kill-pane -t "$sp" 2>/dev/null || true
+  done
+  tmux set-option -wu -t "$WIN_ID" pane-border-style 2>/dev/null || true
+  tmux set-option -wu -t "$WIN_ID" pane-active-border-style 2>/dev/null || true
+  tmux select-pane -t "$PANE_ID"
+else
+  # Enter Zen mode: 20% left spacer | 60% center | 20% right spacer
+  LEFT=$(tmux split-window -t "$PANE_ID" -h -b -l 20% -P -F '#{pane_id}' "tail -f /dev/null")
+  tmux set-option -p -t "$LEFT" @zen_spacer 1
+
+  RIGHT=$(tmux split-window -t "$PANE_ID" -h -l 25% -P -F '#{pane_id}' "tail -f /dev/null")
+  tmux set-option -p -t "$RIGHT" @zen_spacer 1
+
+  tmux set-option -w -t "$WIN_ID" pane-border-style "fg=#1e2122"
+  tmux set-option -w -t "$WIN_ID" pane-active-border-style "fg=#1e2122"
+  tmux select-pane -t "$PANE_ID"
+fi

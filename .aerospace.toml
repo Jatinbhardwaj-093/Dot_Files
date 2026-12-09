@@ -100,7 +100,7 @@ alt-ctrl-cmd-keypadPlus = 'resize smart +60'
 alt-ctrl-cmd-shift-keypadPlus = 'resize smart +60'
 
 # Named Workspaces (Letters)
-alt-ctrl-cmd-t = ['workspace Terminal', 'exec-and-forget open -a Rex']
+alt-ctrl-cmd-t = ['workspace Terminal', 'exec-and-forget open -a Ghostty']
 alt-ctrl-cmd-b = ['workspace Browser', 'exec-and-forget open -a Safari']
 alt-ctrl-cmd-c = ['workspace Chat', 'exec-and-forget open -a Legcord']
 alt-ctrl-cmd-r = ['workspace Research', 'exec-and-forget open -a Zotero']
@@ -109,7 +109,7 @@ alt-ctrl-cmd-r = ['workspace Research', 'exec-and-forget open -a Zotero']
 alt-ctrl-cmd-f = 'workspace Free'
 
 # Secondary Workspaces on Mac Display (1=Terminal, 2=Browser, 3=Chat, 4=Research, 5=Free)
-alt-ctrl-cmd-1 = ['workspace Terminal-2', 'exec-and-forget open -a Rex']
+alt-ctrl-cmd-1 = ['workspace Terminal-2', 'exec-and-forget open -a Ghostty']
 alt-ctrl-cmd-2 = ['workspace Browser-2', 'exec-and-forget open -a Safari']
 alt-ctrl-cmd-3 = ['workspace Chat-2', 'exec-and-forget open -a Legcord']
 alt-ctrl-cmd-4 = ['workspace Research-2', 'exec-and-forget open -a Zotero']
@@ -184,7 +184,7 @@ if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace Browser'
 
 [[on-window-detected]]
-if.app-id = 'com.superlogical.rex'
+if.app-id = 'com.mitchellh.ghostty'
 run = 'move-node-to-workspace Terminal'
 
 [[on-window-detected]]

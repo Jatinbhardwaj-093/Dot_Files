@@ -336,7 +336,7 @@ def render_bar():
                 "padding_right=8",
                 "background.height=20",
                 "background.color=0xff282b2c",
-                "click_script=aerospace workspace Terminal && open -a Rex"
+                "click_script=aerospace workspace Terminal && open -a Ghostty"
             ], capture_output=True)
 
 if __name__ == "__main__":
