@@ -13,16 +13,8 @@ if [ -n "${TMUX:-}" ]; then
 else
   # Outside tmux: ephemeral centered 3-pane tmux session (20% | 60% | 20%)
   SESSION="agy-zen-$$"
-  tmux new-session -d -s "$SESSION" -x "$(tput cols)" -y "$(tput lines)" "tail -f /dev/null"
+  tmux new-session -d -s "$SESSION" -x "$(tput cols)" -y "$(tput lines)" "$CMD; tmux kill-session -t $SESSION"
   tmux set-option -t "$SESSION" status off
-  tmux set-option -t "$SESSION" pane-border-style "fg=black"
-  tmux set-option -t "$SESSION" pane-active-border-style "fg=black"
-
-  # Left spacer (20%) | Center + Right (80%)
-  CENTER=$(tmux split-window -t "$SESSION" -h -p 80 -P -F "#{pane_id}" "$CMD; tmux kill-session -t $SESSION")
-  # Center (60% total) | Right spacer (20% total)
-  tmux split-window -t "$CENTER" -h -p 25 "tail -f /dev/null"
-
-  tmux select-pane -t "$CENTER"
+  tmux run-shell -t "$SESSION" "~/scripts/tmux-zen"
   exec tmux attach-session -t "$SESSION"
 fi
