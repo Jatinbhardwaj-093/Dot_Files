@@ -67,6 +67,7 @@ alt-ctrl-cmd-shift-slash = ['layout tiles horizontal vertical', 'exec-and-forget
 alt-ctrl-cmd-v = ['layout tiles horizontal vertical', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
 alt-ctrl-cmd-shift-v = ['layout tiles horizontal vertical', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
 alt-ctrl-cmd-comma = ['layout accordion horizontal vertical', 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change']
+alt-ctrl-cmd-m = 'fullscreen'
 cmd-e = 'exec-and-forget /Users/jatinbhardwaj/.config/aerospace/toggle-space-layout.sh'
 
 # Focus
